@@ -1,0 +1,12 @@
+# Text files are normalised in the repository; binary assets are stored as-is.
+* text=auto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary

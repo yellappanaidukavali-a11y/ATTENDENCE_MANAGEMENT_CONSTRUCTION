@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — Payment History</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!--NAV-->
+  <main class="page">
+    <h1 data-i18n="nav.history">Payment History</h1>
+    <p class="subtitle" data-i18n="common.attendanceEditHint">Payment history with worker, week, total salary, paid, pending, method and status. Filter by worker and week. Never counts the same payment twice.</p>
+    <div id="msg" class="msg"></div>
+
+    <div class="card form-grid" style="margin-bottom:16px">
+      <div class="form-field">
+        <label data-i18n="common.selectWorker">Select worker</label>
+        <select id="historyWorker"></select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.selectWeek1">Select week</label>
+        <select id="historyWeek"></select>
+      </div>
+      <button class="primary" id="historyRefreshBtn" style="margin-top:18px"><span data-i18n="common.filter">Filter</span></button>
+      <a class="secondary" id="exportHistoryLink" href="#" style="margin-top:18px; text-decoration:none"><span data-i18n="common.exportCsv">Export CSV</span></a>
+      <div class="summary-row"><b data-i18n="common.paid">Paid</b>: <span id="historyTotalPaid" class="money"></span> &nbsp;|&nbsp; <b data-i18n="common.pending">Pending</b>: <span id="historyTotalPending" class="money"></span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="common.workerName">Worker</th>
+            <th>Week start</th>
+            <th>Week end</th>
+            <th class="num" data-i18n="common.totalSalary">Total salary</th>
+            <th class="num" data-i18n="common.paid">Paid</th>
+            <th class="num" data-i18n="common.pending">Pending</th>
+            <th data-i18n="common.paymentMethod">Method</th>
+            <th data-i18n="common.status">Status</th>
+            <th data-i18n="common.date">Date</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="footer"><p>Worker Attendance &amp; Weekly Payroll — Works every Saturday</p></footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/history.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('historyRefreshBtn');
+      if (btn) btn.onclick = function () { if (window.loadHistory) window.loadHistory(); };
+    })();
+  </script>
+</body>
+</html>

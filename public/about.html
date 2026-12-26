@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — About</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!--NAV-->
+  <main class="page">
+    <h1 data-i18n="about.title">About this project</h1>
+    <p class="subtitle" data-i18n="about.subtitle">Worker Attendance &amp; Weekly Payroll Management System</p>
+    <div id="msg" class="msg"></div>
+
+    <div class="card about-intro">
+      <h2 data-i18n="about.introTitle">What this app does</h2>
+      <p data-i18n="about.intro">A simple, fast and reliable web application built to manage daily worker attendance, salary calculation and payment records in one place. It replaces paper registers and manual calculations, so you always know exactly who worked, how much they earned and how much has been paid.</p>
+    </div>
+
+    <h2 data-i18n="about.featuresTitle">Features</h2>
+    <div class="feature-grid">
+      <div class="card">
+        <h3 data-i18n="about.f1t">Worker management</h3>
+        <p data-i18n="about.f1">Add, edit, search and remove workers with name, phone number, joining date and daily wage.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f2t">Daily attendance</h3>
+        <p data-i18n="about.f2">Mark each worker as Present, Half Day or Absent for any date. Records can be corrected, and the same worker cannot be marked twice for the same day.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f3t">Weekly salary</h3>
+        <p data-i18n="about.f3">Salary is calculated automatically — Present = full daily wage, Half Day = 50%, Absent = ₹0 — for each Monday–Sunday week, with payroll generated every Saturday.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f4t">Payments</h3>
+        <p data-i18n="about.f4">Record part or full payments by Cash or UPI. The system tracks paid and pending amounts and never counts the same payment twice.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f5t">Monthly &amp; yearly records</h3>
+        <p data-i18n="about.f5">Salary summaries are stored permanently in the database for every month and year, alongside weekly records.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f6t">Reports &amp; export</h3>
+        <p data-i18n="about.f6">Daily attendance, weekly salary, monthly attendance, total Cash, total UPI and pending salary reports can be exported as CSV or PDF.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f7t">English + Telugu</h3>
+        <p data-i18n="about.f7">The entire interface works in English and Telugu.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="about.f8t">Mobile friendly</h3>
+        <p data-i18n="about.f8">Designed for mobile phones, tablets and desktops, with all amounts shown in Indian Rupees (₹).</p>
+      </div>
+    </div>
+
+    <h2 data-i18n="about.benefitsTitle">How it helps</h2>
+    <div class="card">
+      <ul class="about-list">
+        <li data-i18n="about.b1">No more paper attendance registers or manual salary mistakes.</li>
+        <li data-i18n="about.b2">Clear view of pending payments and total earnings at a glance.</li>
+        <li data-i18n="about.b3">Monthly and yearly salary history is preserved safely — data stays even after the computer or server restarts.</li>
+        <li data-i18n="about.b4">Works for a single supervisor or a team on the same local network.</li>
+      </ul>
+    </div>
+
+    <h2 data-i18n="about.installTitle">Use as an app on laptop &amp; mobile</h2>
+    <div class="card">
+      <p data-i18n="about.installLaptop">Laptop (Windows): double-click the WorkerPayroll shortcut on the Desktop (or in the Start Menu). It starts the server and opens the app in its own window with the app icon. You can also open the app link in Chrome / Edge and choose Install.</p>
+      <p data-i18n="about.installMobile">Android phone: copy dist\WorkerPayroll.apk to your phone (USB, Bluetooth, WhatsApp or Google Drive), open it and allow “Install unknown apps”. It installs as the WorkerPayroll app with its own icon. No APK? Open the link in Chrome and tap ⋮ → Add to Home screen.</p>
+      <p class="card-hint" data-i18n="about.installNote">The phone must be on the same Wi-Fi as the computer running the server. Inside the Android app, if the computer address changes, tap ⋮ (menu) → Change server address. iPhone: open the link in Safari → Share → Add to Home Screen.</p>
+      <p><b data-i18n="about.dailyTitle">Daily message &amp; reminder</b></p>
+      <p data-i18n="about.daily">A fresh attendance message is created automatically every day in Messages &amp; alerts (present / absent / half day / not marked). Tap “Enable daily alert” on the Dashboard to also get a phone or browser notification at the alert time (default 20:00, set alert_time in config.json). The Android app sends this notification natively, even when the app is closed.</p>
+      <div class="actions" style="margin-top:12px">
+        <button type="button" class="primary" id="installAppBtn"><span>⬇</span><span data-i18n="about.installBtn">Install app</span></button>
+      </div>
+    </div>
+
+    <h2 data-i18n="about.techTitle">Technology &amp; privacy</h2>
+    <div class="card">
+      <p data-i18n="about.tech">Built with a lightweight Node.js server, a permanent SQLite database and a clean, modern web interface — no external accounts and no subscriptions. It runs on your own computer.</p>
+      <p data-i18n="about.privateText">All data is stored only on your computer in a local database (worker_payroll.db). You can lock the app with a password in config.json so only you can open it.</p>
+    </div>
+  </main>
+  <footer class="footer"><p>Worker Attendance &amp; Weekly Payroll — WorkerPayroll</p></footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

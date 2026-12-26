@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — Payments</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!--NAV-->
+  <main class="page">
+    <h1 data-i18n="nav.payments">Payments</h1>
+    <p class="subtitle" data-i18n="common.attendanceEditHint">Record Cash or UPI payments. Partial payments allowed; remaining balance shown. Each payment is counted once per worker per week.</p>
+    <div id="msg" class="msg"></div>
+
+    <div class="card form-grid" style="margin-bottom:16px">
+      <div class="form-field">
+        <label data-i18n="common.workerSelect">Select worker</label>
+        <select id="paymentWorker"></select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.week">Week</label>
+        <select id="paymentWeek"></select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.amount">Amount (₹)</label>
+        <input type="number" id="paymentAmount" step="0.01" min="0" placeholder="Enter amount">
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.paymentMethod">Payment method</label>
+        <select id="paymentMethod"><option value="Cash">₹ Cash</option><option value="UPI">UPI</option></select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.status">Status</label>
+        <select id="paymentStatus"><option value="Pending">Pending</option><option value="Partial">Partial</option><option value="Paid">Paid</option></select>
+      </div>
+      <button type="button" class="primary" id="recordPaymentBtn"><span data-i18n="common.recordPayment">Record payment</span></button>
+      <div class="summary-row"><b data-i18n="common.paid">Paid</b>: <span id="totalPaid" class="money"></span> &nbsp;|&nbsp; <b data-i18n="common.pending">Pending</b>: <span id="totalPending" class="money"></span></div>
+      <a class="secondary" id="exportPaymentsLink" href="#" style="text-decoration:none"><span data-i18n="common.exportCsv">Export CSV</span></a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="common.workerName">Worker</th>
+            <th>Week</th>
+            <th class="num" data-i18n="common.totalSalary">Total salary</th>
+            <th class="num" data-i18n="common.paid">Paid</th>
+            <th class="num" data-i18n="common.pending">Pending</th>
+            <th data-i18n="common.paymentMethod">Method</th>
+            <th data-i18n="common.status">Status</th>
+            <th data-i18n="common.date">Date</th>
+            <th data-i18n="common.actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="paymentsBody"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="footer"><p>Worker Attendance &amp; Weekly Payroll — Works every Saturday</p></footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/payments.js"></script>
+</body>
+</html>

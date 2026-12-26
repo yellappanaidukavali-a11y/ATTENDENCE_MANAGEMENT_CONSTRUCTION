@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page login-wrap">
+    <div class="login-brand" data-i18n="nav.brand">WorkerPayroll</div>
+    <div class="card login-card">
+      <h1 data-i18n="login.title">Enter password</h1>
+      <p class="subtitle" data-i18n="login.subtitle">This app is private. Enter your password to continue.</p>
+      <div id="msg" class="msg" style="display:none"></div>
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="passwordInput" data-i18n="login.password">Password</label>
+          <input type="password" id="passwordInput" autocomplete="current-password" autofocus>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary"><span data-i18n="login.btn">Unlock</span></button>
+          <button type="button" id="loginLangToggle" class="secondary">తెలుగు</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="/js/i18n.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var langBtn = document.getElementById('loginLangToggle');
+      function syncLangBtn() {
+        langBtn.textContent = getLang() === 'te' ? t('nav.langEn') : t('nav.langTe');
+      }
+      syncLangBtn();
+      langBtn.onclick = function () {
+        setLang(getLang() === 'te' ? 'en' : 'te');
+        syncLangBtn();
+        if (msg.style.display === 'block') msg.textContent = t('login.wrong');
+      };
+
+      // If the app is not password-protected (or already unlocked), go to the dashboard
+      fetch('/api/session').then(function (r) { return r.json(); }).then(function (s) {
+        if (!s.authEnabled || s.loggedIn) location.replace('/');
+      }).catch(function () {});
+
+      var form = document.getElementById('loginForm');
+      var input = document.getElementById('passwordInput');
+      var msg = document.getElementById('msg');
+      function showError(text) {
+        msg.textContent = text;
+        msg.className = 'msg err';
+        msg.style.display = 'block';
+      }
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        if (!input.value) { showError(t('login.wrong')); return; }
+        fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input.value })
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, json: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.json.ok) { location.replace('/'); return; }
+            showError(t('login.wrong'));
+            input.select();
+          })
+          .catch(function () { showError('Network error'); });
+      };
+    })();
+  </script>
+</body>
+</html>

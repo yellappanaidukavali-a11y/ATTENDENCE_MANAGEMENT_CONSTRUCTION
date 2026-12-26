@@ -1,0 +1,76 @@
+# ============================================================
+# WorkerPayroll — .gitignore
+# Secrets, private data, build output and temporary files are
+# NEVER uploaded to GitHub. Local copies stay on this computer.
+# ============================================================
+
+# ---- Secrets & local settings (never upload) ----
+.env
+.env.*
+!.env.example
+config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+android/workerpayroll.keystore
+secrets/
+credentials*.json
+service-account*.json
+
+# ---- Private worker / attendance / payment data (SQLite database) ----
+worker_payroll.db
+worker_payroll.db-*
+worker_payroll.db.*
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+backups/
+*.bak
+*.backup
+
+# ---- Generated exports, builds & binaries ----
+exports/
+*.csv
+*.pdf
+*.apk
+*.aab
+*.idsig
+*.lnk
+dist/
+build/
+out/
+node_modules/
+android/build/
+android/.gradle/
+android/local.properties
+
+# ---- Logs & temporary files ----
+*.log
+_t*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- Editors & local environments ----
+.vscode/
+.idea/
+*.iml
+.venv/
+venv/
+__pycache__/

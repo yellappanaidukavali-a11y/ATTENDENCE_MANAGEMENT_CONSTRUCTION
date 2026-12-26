@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — Reports</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!--NAV-->
+  <main class="page">
+    <h1 data-i18n="nav.reports">Reports</h1>
+    <p class="subtitle" data-i18n="common.attendanceEditHint">Daily attendance, weekly salary, monthly attendance, total cash/UPI payments, pending salary. Export to CSV or PDF.</p>
+    <div id="msg" class="msg"></div>
+
+    <div class="card form-grid" style="margin-bottom:16px">
+      <div class="form-field">
+        <label data-i18n="common.reportTitle">Report</label>
+        <select id="reportType">
+          <option value="daily" data-i18n="common.dailyAttendanceReport">Daily attendance</option>
+          <option value="weekly" data-i18n="common.weeklySalaryReport">Weekly salary</option>
+          <option value="monthly" data-i18n="common.monthlyAttendanceReport">Monthly attendance</option>
+          <option value="cash" data-i18n="common.cash">Cash</option>
+          <option value="upi" data-i18n="common.upi">UPI</option>
+          <option value="pending" data-i18n="common.pendingSalaryReport">Pending salary</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.date">Date (daily report)</label>
+        <input type="date" id="reportDate">
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.weekStart">Week start (Monday)</label>
+        <input type="date" id="reportWeekStart">
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.weekEnd">Week end (Sunday)</label>
+        <input type="date" id="reportWeekEnd">
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.month">Month</label>
+        <input type="month" id="reportMonth">
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="runReportBtn"><span data-i18n="common.runReport">Run report</span></button>
+        <a class="secondary" id="exportReportCsv" href="#"><span data-i18n="common.exportCsv">Export CSV</span></a>
+        <a class="secondary" id="exportReportPdf" href="#"><span data-i18n="common.exportPdf">Export PDF</span></a>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="reportTable">
+      <table>
+        <thead></thead>
+        <tbody id="reportBody"></tbody>
+      </table>
+    </div>
+    <div id="reportSummary"></div>
+  </main>
+  <footer class="footer"><p>Worker Attendance &amp; Weekly Payroll — Works every Saturday</p></footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/reports.js"></script>
+</body>
+</html>

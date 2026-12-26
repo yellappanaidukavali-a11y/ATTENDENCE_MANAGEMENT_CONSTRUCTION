@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkerPayroll — Weekly Salary</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!--NAV-->
+  <main class="page">
+    <h1 data-i18n="nav.salary">Weekly Salary</h1>
+    <p class="subtitle" data-i18n="common.attendanceEditHint">Weekly salary: Present = full wage, Half Day = 50%, Absent = 0. <b>Payment runs every Saturday.</b></p>
+    <div id="msg" class="msg"></div>
+
+    <div class="card form-grid" style="margin-bottom:16px">
+      <div class="form-field">
+        <label data-i18n="common.weekStart">Week start (Monday)</label>
+        <input type="date" id="weekStart">
+      </div>
+      <div class="form-field">
+        <label data-i18n="common.weekEnd">Week end (Sunday)</label>
+        <input type="date" id="weekEnd">
+      </div>
+      <button class="primary" id="salaryLoadBtn"><span data-i18n="common.load">Load</span></button>
+      <button class="secondary" id="generatePayrollBtn" style="margin-top:16px"><span data-i18n="common.generate">Generate payroll</span></button>
+      <a class="secondary" id="exportLink" href="#" style="margin-top:16px; text-decoration:none"><span data-i18n="common.exportCsv">Export CSV</span></a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="common.workerName">Worker</th>
+            <th class="num" data-i18n="common.present">Present</th>
+            <th class="num" data-i18n="common.halfDay">Half Day</th>
+            <th class="num" data-i18n="common.absent">Absent</th>
+            <th class="num" data-i18n="common.salary">Salary</th>
+          </tr>
+        </thead>
+        <tbody id="salaryBody"></tbody>
+      </table>
+    </div>
+    <div class="summary-row"><b data-i18n="common.total">Total</b>: <span id="salaryTotal" class="money"></span></div>
+  </main>
+  <footer class="footer"><p>Worker Attendance &amp; Weekly Payroll — Works every Saturday</p></footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/pages/salary.js"></script>
+</body>
+</html>
